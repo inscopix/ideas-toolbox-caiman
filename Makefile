@@ -72,8 +72,12 @@ test: build
 	docker run \
 		--platform ${PLATFORM} \
 		--rm \
+		-v $(PWD)/toolbox:/ideas/toolbox:ro \
+		-v $(PWD)/tests:/ideas/tests:ro \
+		-v $(PWD)/pyproject.toml:/ideas/pyproject.toml:ro \
+		-v $(PWD)/data:/ideas/data:ro \
 		${IMAGE_TAG} \
-		/ideas/venv/bin/python -m pytest ${TEST_ARGS}
+		python -m pytest ${TEST_ARGS}
 
 # Applies linter on source code
 ruff: venv
@@ -98,11 +102,7 @@ run: venv validate-ideas-cli build
 build-all: venv build
 
 # Test tools, ensuring venv is up-to-date
-test-all: venv build
-test-all: TARGET=test
-test-all: IMAGE_TAG=${IMAGE_REPO}/${IMAGE_NAME}:${LABEL}-test
-test-all: LATEST_IMAGE_TAG=${IMAGE_REPO}/${IMAGE_NAME}:latest-test
-test-all: test
+test-all: venv test
 
 # Run all tools in the repo consecutively
 run-all: venv validate-ideas-cli build
@@ -113,3 +113,7 @@ run-all: venv validate-ideas-cli build
 	done
 
 run-all-clean: clean-venv venv run-all
+
+build-tf-wheel:
+	mkdir -p ~/tf_wheel
+	docker run -it --rm -v ~/tf_wheel:/mnt tensorflow/build:2.12-python3.11 bash
