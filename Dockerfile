@@ -1,6 +1,6 @@
 # ========================== Base stage for all other build stages ===========================
 # Defines environment variables and installs packages necessary across all build stages
-FROM public.ecr.aws/lts/ubuntu:22.04 AS base
+FROM public.ecr.aws/lts/ubuntu:24.04 AS base
 
 # Standard env variables for debian and python based docker image
 ENV LANG=C.UTF-8
@@ -45,8 +45,6 @@ RUN apt-get -y update \
         libgl1 \
         libglx-mesa0 \
         ffmpeg \
-        libc6=2.35-0ubuntu3.19 \
-        libc-bin=2.35-0ubuntu3.19 \
     && update-ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 
