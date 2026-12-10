@@ -26,7 +26,7 @@ This toolbox is designed to run as a Docker image, which can be run on the IDEAS
 ## Executing the Toolbox
 
 One dependency is required for building the toolbox and running tools locally.
-- Download the [TensorFlow 2.8.0 built distribution for Linux](https://tf.novaal.de/barcelona/tensorflow-2.8.0-cp310-cp310-linux_x86_64.whl) into the `ideas-toolbox-caiman/resources/` directory
+- Build a tensorflow wheel file specifically for this toolbox. Follow the instructions in `scripts/build_tf_wheel.sh` to generate the required wheel file, or reach out to [support](#support) to request pre-built wheel files.
 
 To run the toolbox, you can use the following command:
 
@@ -63,3 +63,7 @@ The command will excute the tool with inputs specified in the `inputs` folder. T
 ## License
 
 This project is licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.en). Note that the software is provided "as is", without warranty of any kind.
+
+## Support
+
+For any questions or bug reports, please open an issue in our [issue tracker](https://github.com/inscopix/ideas-neural-circuit-analysis/issues).
