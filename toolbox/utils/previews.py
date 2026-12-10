@@ -1521,6 +1521,12 @@ def create_distance_matrices_histograms_preview_figure(
 
     fig, axes = plt.subplots(nrows=2, figsize=(6, 6))
     for ax, df, x, xlim, xlabel in zip(axes, [df_1, df_2], xs, xlims, xlabels):
+        # if there's only one detected cell in the whole distribution, skip generating histogram
+        if len(df) <= 1:
+            logger.warning(
+                f"Skipping histogram generation for {xlabel} due to not enough measurements to compare for a distribution"
+            )
+            continue
         binwidth = np.abs(np.diff(xlim)[0]) / 20
         sns.histplot(
             df,

@@ -127,6 +127,7 @@ def process_distance_matrices(
     d_cm_reg = np.array(d_cm_reg_list)
 
     d_nonreg = np.concatenate([np.ravel(x) for x in D_nonreg])
+    # filter out cells that completely do not overlap, otherwise distribution gets skewed
     d_nonreg = 1 - d_nonreg[(~np.isnan(d_nonreg)) & (d_nonreg != 1)]
 
     d_cm_nonreg = np.concatenate([np.ravel(x) for x in D_cm_nonreg])
