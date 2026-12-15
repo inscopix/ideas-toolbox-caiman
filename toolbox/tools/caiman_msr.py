@@ -63,9 +63,7 @@ def _pad_template_image_to_dims(template_img, target_dims, padding_anchor):
     )
 
 
-def _pad_footprints_to_dims(
-    footprints_mat, source_dims, target_dims, padding_anchor
-):
+def _pad_footprints_to_dims(footprints_mat, source_dims, target_dims, padding_anchor):
     """Pad cell footprints to target FoV dimensions (width, height)."""
     source_w, source_h = source_dims
     target_w, target_h = target_dims
@@ -207,16 +205,10 @@ def caiman_msr(
         f"CaImAn MSR will register cells across {n_sessions} sessions, "
         "based on the following files:"
     )
-    logger.info(
-        "- input cellsets: " f"{[Path(x).name for x in cellset_paths]}"
-    )
-    logger.info(
-        "- input template images: " f"{[Path(x).name for x in template_paths]}"
-    )
+    logger.info("- input cellsets: " f"{[Path(x).name for x in cellset_paths]}")
+    logger.info("- input template images: " f"{[Path(x).name for x in template_paths]}")
     if isinstance(eventset_paths[0], str):
-        logger.info(
-            "- input eventsets: " f"{[Path(x).name for x in eventset_paths]}"
-        )
+        logger.info("- input eventsets: " f"{[Path(x).name for x in eventset_paths]}")
 
     # load footprints from cellsets and template images
     logger.info("Loading footprints and template images")

@@ -1,31 +1,35 @@
 name: pre-merge-checks
-
 on: push
-
-
+permissions:
+  id-token: write
+  contents: read
 jobs:
-
-
   check_doc_strings:
     runs-on: ubuntu-latest
-
     steps:
-      - uses: actions/checkout@v3
-
+      - uses: actions/checkout@v4
       - name: run Interrogate locally
         run: |
           pip install interrogate
           if [ $(interrogate -c pyproject.toml -v . -f 100 | grep "FAILED" | wc -l) = 1 ]; then
              echo "necessary docstrings missing:"
-             interrogate -vv . -f 100 
+             interrogate -vv . -f 100
              exit 1
           fi
-
-
   code_format:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
+      - name: configure aws credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN_S3 }}
+          aws-region: ${{ vars.AWS_REGION }} 
+      - name: Download wheel
+        run: |
+          aws s3 cp \
+          s3://ideas-toolboxes-data/ideas-toolbox-caiman/tensorflow-2.19.1-cp312-cp312-linux_x86_64.whl \
+          ideas-toolbox-caiman/resources/tensorflow-2.19.1-cp312-cp312-linux_x86_64.whl
       - uses: psf/black@stable
         with:
           options: "--check --verbose"

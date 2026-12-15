@@ -20,9 +20,7 @@ def generate_motion_correction_quality_assessment_data(
     logger.info("Generating motion correction quality assessment data")
 
     # add x and y rigid shifts (per frame)
-    qc_df = pd.DataFrame(
-        mc_obj.shifts_rig, columns=["x_shifts_rig", "y_shifts_rig"]
-    )
+    qc_df = pd.DataFrame(mc_obj.shifts_rig, columns=["x_shifts_rig", "y_shifts_rig"])
 
     # add frame number and reorder columns
     movie_indices = []

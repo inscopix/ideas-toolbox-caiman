@@ -194,15 +194,11 @@ def _run_caiman_workflow(
     if not Path(caiman_cnn_model_path).exists():
         Path(caiman_cnn_model_path).mkdir(parents=True)
         for f in ["cnn_model.h5", "cnn_model.h5.pb", "cnn_model.json"]:
-            shutil.copyfile(
-                f"/ideas/{f}", str(Path(caiman_cnn_model_path) / f)
-            )
+            shutil.copyfile(f"/ideas/{f}", str(Path(caiman_cnn_model_path) / f))
 
     # update n_processes to match available resources
     cpu_count = psutil.cpu_count()
-    new_n_processes = np.maximum(
-        np.minimum(n_processes, int(cpu_count - 1)), 1
-    )
+    new_n_processes = np.maximum(np.minimum(n_processes, int(cpu_count - 1)), 1)
     if n_processes != new_n_processes:
         logger.info(
             f"'n_processes' changed from {n_processes} to {new_n_processes} based on a CPU count of {cpu_count}"
@@ -224,9 +220,7 @@ def _run_caiman_workflow(
         # motion correction
         "motion_correct": motion_correct,
         "pw_rigid": pw_rigid,
-        "gSig_filt": (
-            (gSig_filt, gSig_filt) if gSig_filt is not None else gSig_filt
-        ),
+        "gSig_filt": ((gSig_filt, gSig_filt) if gSig_filt is not None else gSig_filt),
         "max_shifts": (
             (max_shifts, max_shifts) if max_shifts is not None else max_shifts
         ),
@@ -300,9 +294,7 @@ def _run_caiman_workflow(
         # adjust parameters that were overridden by parameters file
         if parameters.data.get("fr") != fr:
             fr = parameters.data.get("fr")
-            logger.info(
-                f"'fr' set to {fr} based on the selected parameters file"
-            )
+            logger.info(f"'fr' set to {fr} based on the selected parameters file")
 
         if parameters.motion.get("pw_rigid") != pw_rigid:
             pw_rigid = parameters.motion.get("pw_rigid")
@@ -328,9 +320,7 @@ def _run_caiman_workflow(
 
         mov = isx.Movie.read(input_movie_files[0])
         fr = 1e6 / mov.timing.period.to_usecs()
-        parameters.change_params(
-            params_dict={"fr": fr, "fnames": input_movie_files}
-        )
+        parameters.change_params(params_dict={"fr": fr, "fnames": input_movie_files})
         logger.info(f"'fr' updated to {fr} based on file metadata")
         del mov
     elif file_ext in [".avi", ".mp4"]:
@@ -380,9 +370,7 @@ def _run_caiman_workflow(
                 )
             ).astype(int)
         else:
-            bord_px = np.ceil(np.max(np.abs(mot_correct.shifts_rig))).astype(
-                int
-            )
+            bord_px = np.ceil(np.max(np.abs(mot_correct.shifts_rig))).astype(int)
 
         bord_px = 0 if border_nan == "copy" else bord_px
         fname_new = cm.save_memmap(
@@ -427,9 +415,7 @@ def _run_caiman_workflow(
 
     # apply CNMF to the input movie
     logger.info("Fitting CNMF model to the data")
-    model = cnmf.CNMF(
-        n_processes=n_processes, dview=cluster, params=parameters
-    )
+    model = cnmf.CNMF(n_processes=n_processes, dview=cluster, params=parameters)
     model.fit(images)
 
     if refit:
@@ -442,12 +428,8 @@ def _run_caiman_workflow(
 
     # perform automated component evaluation
     if evaluate_components:
-        model.estimates.evaluate_components(
-            images, model.params, dview=cluster
-        )
-        logger.info(
-            f"Number of accepted cells: {len(model.estimates.idx_components)}"
-        )
+        model.estimates.evaluate_components(images, model.params, dview=cluster)
+        logger.info(f"Number of accepted cells: {len(model.estimates.idx_components)}")
         logger.info(
             f"Number of rejected cells: {len(model.estimates.idx_components_bad)}"
         )
@@ -792,9 +774,7 @@ def motion_correction(
 
     # update n_processes to match available resources
     cpu_count = psutil.cpu_count()
-    new_n_processes = np.maximum(
-        np.minimum(n_processes, int(cpu_count - 1)), 1
-    )
+    new_n_processes = np.maximum(np.minimum(n_processes, int(cpu_count - 1)), 1)
     if n_processes != new_n_processes:
         logger.info(
             f"'n_processes' changed from {n_processes} to {new_n_processes} based on a CPU count of {cpu_count}"
@@ -816,9 +796,7 @@ def motion_correction(
         "min_mov": min_mov,
         "shifts_opencv": shifts_opencv,
         "nonneg_movie": nonneg_movie,
-        "gSig_filt": (
-            (gSig_filt, gSig_filt) if gSig_filt is not None else gSig_filt
-        ),
+        "gSig_filt": ((gSig_filt, gSig_filt) if gSig_filt is not None else gSig_filt),
         "border_nan": (
             border_nan
             if border_nan not in ["True", "False"]
@@ -863,9 +841,7 @@ def motion_correction(
         if parameters.motion.get("pw_rigid") != pw_rigid:
             if parameters.data.get("fr") != fr:
                 fr = parameters.data.get("fr")
-                logger.info(
-                    f"'fr' set to {fr} based on the selected parameters file"
-                )
+                logger.info(f"'fr' set to {fr} based on the selected parameters file")
 
             pw_rigid = parameters.motion.get("pw_rigid")
             logger.info(
@@ -875,9 +851,7 @@ def motion_correction(
     # override motion_correct param
     if parameters.motion.get("motion_correct") in [False, None]:
         parameters.change_params(params_dict={"motion_correct": True})
-        logger.info(
-            "'motion_correct' set to 'True' to enable motion correction"
-        )
+        logger.info("'motion_correct' set to 'True' to enable motion correction")
 
     # determine input data frame rate & determine original input order
     file_ext = Path(input_movie_files[0]).suffix.lower()[1:]
@@ -897,9 +871,7 @@ def motion_correction(
 
         mov = isx.Movie.read(input_movie_files[0])
         fr = 1e6 / mov.timing.period.to_usecs()
-        parameters.change_params(
-            params_dict={"fr": fr, "fnames": input_movie_files}
-        )
+        parameters.change_params(params_dict={"fr": fr, "fnames": input_movie_files})
         logger.info(f"'fr' updated to {fr} based on file metadata")
         del mov
     elif file_ext.lower() in [".avi", ".mp4"]:
@@ -934,9 +906,7 @@ def motion_correction(
     )
     mot_correct.motion_correct(save_movie=True)
 
-    if hasattr(mot_correct, "fname_tot_els") and parameters.motion.get(
-        "pw_rigid"
-    ):
+    if hasattr(mot_correct, "fname_tot_els") and parameters.motion.get("pw_rigid"):
         fname_mc = mot_correct.fname_tot_els
     else:
         fname_mc = mot_correct.fname_tot_rig
@@ -1214,9 +1184,7 @@ def spike_extraction(
         f"Sorted input cell sets chronologically - original: {original_input_cellset_files}, sorted: {input_cellset_files}"
     )
 
-    logger.info(
-        "Converting input parameters to match CaImAn's expected format"
-    )
+    logger.info("Converting input parameters to match CaImAn's expected format")
     # adjust parameters that may be passed in as lists
     if isinstance(noise_range, list):
         noise_range = ",".join(noise_range)
@@ -1238,18 +1206,13 @@ def spike_extraction(
         # read input cell set and gather corresponding metadata
         input_cellset = isx.CellSet.read(input_cellset_files[i])
         cell_names = [
-            input_cellset.get_cell_name(j)
-            for j in range(input_cellset.num_cells)
+            input_cellset.get_cell_name(j) for j in range(input_cellset.num_cells)
         ]
         cell_statuses = [
-            input_cellset.get_cell_status(j)
-            for j in range(input_cellset.num_cells)
+            input_cellset.get_cell_status(j) for j in range(input_cellset.num_cells)
         ]
         time_offsets = np.array(
-            [
-                x.to_usecs()
-                for x in input_cellset.timing.get_offsets_since_start()
-            ],
+            [x.to_usecs() for x in input_cellset.timing.get_offsets_since_start()],
             np.uint64,
         )
 
@@ -1265,9 +1228,7 @@ def spike_extraction(
         )
 
         # initialize event set
-        eventset_filename = (
-            f"neural_events.{str(output_file_index).zfill(3)}.isxd"
-        )
+        eventset_filename = f"neural_events.{str(output_file_index).zfill(3)}.isxd"
         eventset_filenames.append(eventset_filename)
         neural_events = isx.EventSet.write(
             eventset_filename, input_cellset.timing, cell_names

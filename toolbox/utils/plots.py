@@ -333,9 +333,7 @@ def plot_footprints(
             )
 
     else:
-        raise ValueError(
-            "Unknown canvas type. Should be matplotlib axis/bokeh figure"
-        )
+        raise ValueError("Unknown canvas type. Should be matplotlib axis/bokeh figure")
 
 
 UnitsType = Literal["microns", "um", "centimeters", "cm"]
@@ -383,47 +381,27 @@ def add_scalebar(
     # Note that each location makes some assumptions.
     # These can be overrode with x_pixels_from_edge and y_pixels_from_edge
     if location == "lower left":
-        x_pixels_from_edge = (
-            10 if x_pixels_from_edge is None else x_pixels_from_edge
-        )
-        y_pixels_from_edge = (
-            30 if y_pixels_from_edge is None else y_pixels_from_edge
-        )
+        x_pixels_from_edge = 10 if x_pixels_from_edge is None else x_pixels_from_edge
+        y_pixels_from_edge = 30 if y_pixels_from_edge is None else y_pixels_from_edge
         x_pos = axis.get_xlim()[0] + x_pixels_from_edge
         y_pos = axis.get_ylim()[0] - y_pixels_from_edge
     elif location == "lower right":
-        x_pixels_from_edge = (
-            10 if x_pixels_from_edge is None else x_pixels_from_edge
-        )
-        y_pixels_from_edge = (
-            30 if y_pixels_from_edge is None else y_pixels_from_edge
-        )
+        x_pixels_from_edge = 10 if x_pixels_from_edge is None else x_pixels_from_edge
+        y_pixels_from_edge = 30 if y_pixels_from_edge is None else y_pixels_from_edge
         x_pos = (
-            axis.get_xlim()[1]
-            - x_pixels_from_edge
-            - scalebar_size / microns_per_pixel
+            axis.get_xlim()[1] - x_pixels_from_edge - scalebar_size / microns_per_pixel
         )
         y_pos = axis.get_ylim()[0] - y_pixels_from_edge
     elif location == "upper left":
-        x_pixels_from_edge = (
-            10 if x_pixels_from_edge is None else x_pixels_from_edge
-        )
-        y_pixels_from_edge = (
-            10 if y_pixels_from_edge is None else y_pixels_from_edge
-        )
+        x_pixels_from_edge = 10 if x_pixels_from_edge is None else x_pixels_from_edge
+        y_pixels_from_edge = 10 if y_pixels_from_edge is None else y_pixels_from_edge
         x_pos = axis.get_xlim()[0] + x_pixels_from_edge
         y_pos = axis.get_ylim()[1] + y_pixels_from_edge
     elif location == "upper right":
-        x_pixels_from_edge = (
-            10 if x_pixels_from_edge is None else x_pixels_from_edge
-        )
-        y_pixels_from_edge = (
-            10 if y_pixels_from_edge is None else y_pixels_from_edge
-        )
+        x_pixels_from_edge = 10 if x_pixels_from_edge is None else x_pixels_from_edge
+        y_pixels_from_edge = 10 if y_pixels_from_edge is None else y_pixels_from_edge
         x_pos = (
-            axis.get_xlim()[1]
-            - x_pixels_from_edge
-            - scalebar_size / microns_per_pixel
+            axis.get_xlim()[1] - x_pixels_from_edge - scalebar_size / microns_per_pixel
         )
         y_pos = axis.get_ylim()[1] + y_pixels_from_edge
 
@@ -552,9 +530,7 @@ def _cellset_to_traces_skew_order(cell_set_file: str):
     accepted_neurons = accepted_neurons[skew_order_accepted]
     num_ok_neurons = len(accepted_neurons)
 
-    show_these_neurons = np.unique(
-        np.linspace(0, num_ok_neurons - 1, 20, dtype=int)
-    )
+    show_these_neurons = np.unique(np.linspace(0, num_ok_neurons - 1, 20, dtype=int))
     show_these_neurons = accepted_neurons[show_these_neurons]
 
     return traces, skew_order, show_these_neurons
@@ -665,9 +641,7 @@ def save_footprints_preview(
     """
     logger.info("Started making cellset footprints preview...")
 
-    _, skew_order, show_these_neurons = _cellset_to_traces_skew_order(
-        cell_set_file
-    )
+    _, skew_order, show_these_neurons = _cellset_to_traces_skew_order(cell_set_file)
 
     x, y = io.cell_set_to_contours(cell_set_file, threshold=2.0)
     status = io.cell_set_to_status(cell_set_file)
@@ -687,12 +661,8 @@ def save_footprints_preview(
             use_colors[i] = color
 
     # fully purge rejected neurons
-    show_x = [
-        xx for xx, this_status in zip(x, status) if this_status != "rejected"
-    ]
-    show_y = [
-        xx for xx, this_status in zip(y, status) if this_status != "rejected"
-    ]
+    show_x = [xx for xx, this_status in zip(x, status) if this_status != "rejected"]
+    show_y = [xx for xx, this_status in zip(y, status) if this_status != "rejected"]
     show_colors = [
         color
         for color, this_status in zip(use_colors, status)
@@ -846,9 +816,7 @@ class EventSetPreview:
 
         # Raise an exception if the events file does not exist
         if not Path(self.filepath).exists():
-            raise IdeasError(
-                f"Input file {Path(self.filepath).name} does not exist"
-            )
+            raise IdeasError(f"Input file {Path(self.filepath).name} does not exist")
 
         # Raise an exception the input file is not an isxd eventset
         try:
@@ -857,9 +825,7 @@ class EventSetPreview:
             raise IdeasError("Only isxd eventsets are supported") from err
 
         self.num_samples = self.eventset.timing.num_samples
-        self.sampling_rate = np.around(
-            1 / self.eventset.timing.period.secs_float, 2
-        )
+        self.sampling_rate = np.around(1 / self.eventset.timing.period.secs_float, 2)
         self.markercolor = markercolor
         self.markersize = markersize
         self.axis_label_fontsize = axis_label_fontsize
@@ -868,9 +834,7 @@ class EventSetPreview:
         self.foreground_color = foreground_color
         self.event_rate_num_bins = event_rate_num_bins
         self.inter_event_interval_bins = inter_event_interval_bins
-        self.gaussian_filter_smoothing_sigma_time = (
-            gaussian_filter_smoothing_sigma_time
-        )
+        self.gaussian_filter_smoothing_sigma_time = gaussian_filter_smoothing_sigma_time
         self.lineplot_linewidth = lineplot_linewidth
 
     def _events_to_raster(self, event_times: np.array, timing) -> np.array:
@@ -988,8 +952,7 @@ class EventSetPreview:
                 mean_event_rate_across_neurons = sp.ndimage.gaussian_filter1d(
                     input=mean_event_rate_across_neurons,
                     sigma=(
-                        self.gaussian_filter_smoothing_sigma_time
-                        * self.sampling_rate
+                        self.gaussian_filter_smoothing_sigma_time * self.sampling_rate
                     ).astype(int),
                 )
                 ax[1].plot(
@@ -1009,9 +972,7 @@ class EventSetPreview:
                 mean_ER = np.mean(rasters, axis=1) * self.sampling_rate
                 ax[2].hist(
                     mean_ER,
-                    bins=np.linspace(
-                        0, mean_ER.max(), self.event_rate_num_bins
-                    ),
+                    bins=np.linspace(0, mean_ER.max(), self.event_rate_num_bins),
                     facecolor="white",
                     edgecolor="k",
                 )
@@ -1019,14 +980,12 @@ class EventSetPreview:
                     "Mean event rate across time (Hz)",
                     fontsize=self.axis_label_fontsize,
                 )
-                ax[2].set_ylabel(
-                    "Cell count", fontsize=self.axis_label_fontsize
-                )
+                ax[2].set_ylabel("Cell count", fontsize=self.axis_label_fontsize)
                 ax[2].set_xlim(0, mean_ER.max())
 
                 # Computing the mean inter-event interval
-                mean_interval_event_interval = (
-                    self.compute_mean_inter_event_interval(rasters)
+                mean_interval_event_interval = self.compute_mean_inter_event_interval(
+                    rasters
                 )
                 if mean_interval_event_interval.size > 0:
                     # Making sure that there is atleast 1 entry so that the plot can be generated
@@ -1056,9 +1015,7 @@ class EventSetPreview:
                     "Mean inter-event interval (s)",
                     fontsize=self.axis_label_fontsize,
                 )
-                ax[3].set_ylabel(
-                    "Cell count", fontsize=self.axis_label_fontsize
-                )
+                ax[3].set_ylabel("Cell count", fontsize=self.axis_label_fontsize)
 
                 # Making sure that the aesthethics of all the subplots are the same
                 for axis in ax:

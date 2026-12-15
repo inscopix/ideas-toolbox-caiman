@@ -337,9 +337,7 @@ def test_padding_helper_rejects_disabled_anchor():
 
 def test_save_registered_rejects_disabled_output_anchor_with_output_fov_dims():
     """Fail fast when output canvas is requested but output anchor is disabled."""
-    with pytest.raises(
-        CoreIdeasError, match="When `output_fov_dims` is provided"
-    ):
+    with pytest.raises(CoreIdeasError, match="When `output_fov_dims` is provided"):
         io_utils.save_registered_cellsets_eventsets(
             cellset_paths=[],
             eventset_paths=[],
@@ -481,9 +479,7 @@ def test_padding_tolerance_raises_on_large_cross_session_mismatch(
         lambda **kwargs: (
             csc_matrix(np.array([[1.0], [0.0], [0.0], [1.0]])),
             ["C0"],
-            {"day1.isxd": (2, 2), "day2.isxd": (20, 2)}[
-                kwargs["cellset_path"]
-            ],
+            {"day1.isxd": (2, 2), "day2.isxd": (20, 2)}[kwargs["cellset_path"]],
         ),
     )
     monkeypatch.setattr(
@@ -614,9 +610,7 @@ def test_padding_end_to_end_consistency_for_all_anchors(
     monkeypatch.setattr(
         caiman_msr_tool, "register_multisession", _fake_register_multisession
     )
-    monkeypatch.setattr(
-        caiman_msr_tool.io, "save_msr_output", lambda **kwargs: None
-    )
+    monkeypatch.setattr(caiman_msr_tool.io, "save_msr_output", lambda **kwargs: None)
     monkeypatch.setattr(
         caiman_msr_tool.utilities,
         "transform_assignments_matrix",
@@ -705,9 +699,7 @@ def test_no_padding_keeps_original_output_canvas(monkeypatch, output_dir):
             [np.array([[0.0, 0.0]])],
         ),
     )
-    monkeypatch.setattr(
-        caiman_msr_tool.io, "save_msr_output", lambda **kwargs: None
-    )
+    monkeypatch.setattr(caiman_msr_tool.io, "save_msr_output", lambda **kwargs: None)
     monkeypatch.setattr(
         caiman_msr_tool.utilities,
         "transform_assignments_matrix",

@@ -43,10 +43,7 @@ def is_multicolor(metadata, check_interleaved=True):
     from multicolor movies (e.g. processed movies, cell sets, event set, etc.)
     if check_deinterleaved=True: True only for multicolor movies that have not been deinterleaved
     """
-    if (
-        "extraProperties" not in metadata
-        or metadata["extraProperties"] is None
-    ):
+    if "extraProperties" not in metadata or metadata["extraProperties"] is None:
         return False
 
     # return False if we cannot determine if the file is multicolor
@@ -59,8 +56,7 @@ def is_multicolor(metadata, check_interleaved=True):
         # but has been deinterleaved
         has_multicolor_metadata = (
             "dualColor" in metadata["extraProperties"]["microscope"]
-            and "enabled"
-            in metadata["extraProperties"]["microscope"]["dualColor"]
+            and "enabled" in metadata["extraProperties"]["microscope"]["dualColor"]
             and metadata["extraProperties"]["microscope"]["dualColor"]["mode"]
             == "multiplexing"
         )
@@ -94,10 +90,7 @@ def is_multiplane(metadata, check_interleaved=True):
         return False
 
     # return False if we cannot determine if the file is multiplane
-    if (
-        "extraProperties" not in metadata
-        or metadata["extraProperties"] is None
-    ):
+    if "extraProperties" not in metadata or metadata["extraProperties"] is None:
         return False
 
     has_multiplane_metadata = False
@@ -158,9 +151,7 @@ def get_multiplane_efocus_vals(metadata):
                         ]:
                             if "efocus" in triggered["destination"]["device"]:
                                 v_max = triggered["destination"]["vMax"]
-                                max_amplitude = triggered["destination"][
-                                    "maxAmplitude"
-                                ]
+                                max_amplitude = triggered["destination"]["maxAmplitude"]
                     # get efocus values
                     for data in waveform["data"]:
                         if isinstance(data, str):
@@ -169,16 +160,12 @@ def get_multiplane_efocus_vals(metadata):
                             # the identifier only - needs to match 0x3200
                             if int(data, 16) >> 16 == 0x3200:
                                 efocus = (
-                                    (int(data, 16) & 0xFFFF)
-                                    * v_max
-                                    / max_amplitude
+                                    (int(data, 16) & 0xFFFF) * v_max / max_amplitude
                                 )
                                 efocus_vals.add(int(efocus))
         return sorted(list(efocus_vals))
     except KeyError as ke:
-        raise IdeasError(
-            f"The file metadata is missing required fields: {ke.args}"
-        )
+        raise IdeasError(f"The file metadata is missing required fields: {ke.args}")
 
 
 def get_multicolor_efocus_vals(metadata):
@@ -188,12 +175,12 @@ def get_multicolor_efocus_vals(metadata):
 
     :return: set containing unique efocus values
     """
-    green_efocus = metadata["extraProperties"]["microscope"]["dualColor"][
-        "single"
-    ]["green"]["focus"]
-    red_efocus = metadata["extraProperties"]["microscope"]["dualColor"][
-        "single"
-    ]["red"]["focus"]
+    green_efocus = metadata["extraProperties"]["microscope"]["dualColor"]["single"][
+        "green"
+    ]["focus"]
+    red_efocus = metadata["extraProperties"]["microscope"]["dualColor"]["single"][
+        "red"
+    ]["focus"]
     return [green_efocus, red_efocus]
 
 
@@ -212,16 +199,12 @@ def get_efocus(input_filename, tmp_dir="/tmp"):
     # extract file metadata
     if file_extension == ".gpio":
         isx.export_gpio_to_isxd(input_filename, tmp_dir)
-        tmp_gpio_isxd_filename = str(
-            Path(tmp_dir) / (file_basename + "_gpio.isxd")
-        )
+        tmp_gpio_isxd_filename = str(Path(tmp_dir) / (file_basename + "_gpio.isxd"))
         metadata = read_isxd_metadata(tmp_gpio_isxd_filename)
         Path(tmp_gpio_isxd_filename).unlink()
     elif file_extension == ".imu":
         isx.export_gpio_to_isxd(input_filename, tmp_dir)
-        tmp_imu_isxd_filename = str(
-            Path(tmp_dir) / (file_basename + "_imu.isxd")
-        )
+        tmp_imu_isxd_filename = str(Path(tmp_dir) / (file_basename + "_imu.isxd"))
         metadata = read_isxd_metadata(tmp_imu_isxd_filename)
         Path(tmp_imu_isxd_filename).unlink()
     elif file_extension == ".isxc":
@@ -249,9 +232,7 @@ def get_efocus(input_filename, tmp_dir="/tmp"):
         elif is_multicolor(metadata, check_interleaved=True):
             return get_multicolor_efocus_vals(metadata)
     except Exception:
-        logger.warning(
-            "Could not retrieve multiplane/multicolor efocus values"
-        )
+        logger.warning("Could not retrieve multiplane/multicolor efocus values")
 
     # get efocus value from IDAS metadata
     try:
@@ -386,9 +367,7 @@ def generate_caiman_output_metadata(
     output_metadata = {
         "metrics": {
             "num_accepted_cells": num_accepted_cells,
-            "num_undecided_cells": num_cells
-            - num_accepted_cells
-            - num_rejected_cells,
+            "num_undecided_cells": num_cells - num_accepted_cells - num_rejected_cells,
             "num_rejected_cells": num_rejected_cells,
             "total_num_cells": num_cells,
         },
@@ -550,18 +529,10 @@ def generate_motion_correction_qc_metadata(
 
     # piecewise rigid shifts metadata
     if mc_obj.pw_rigid:
-        mc_qc_metadata["metrics"]["min_x_pw_rigid_shift"] = np.min(
-            mc_obj.x_shifts_els
-        )
-        mc_qc_metadata["metrics"]["max_x_pw_rigid_shift"] = np.max(
-            mc_obj.x_shifts_els
-        )
-        mc_qc_metadata["metrics"]["min_y_pw_rigid_shift"] = np.min(
-            mc_obj.y_shifts_els
-        )
-        mc_qc_metadata["metrics"]["max_y_pw_rigid_shift"] = np.max(
-            mc_obj.y_shifts_els
-        )
+        mc_qc_metadata["metrics"]["min_x_pw_rigid_shift"] = np.min(mc_obj.x_shifts_els)
+        mc_qc_metadata["metrics"]["max_x_pw_rigid_shift"] = np.max(mc_obj.x_shifts_els)
+        mc_qc_metadata["metrics"]["min_y_pw_rigid_shift"] = np.min(mc_obj.y_shifts_els)
+        mc_qc_metadata["metrics"]["max_y_pw_rigid_shift"] = np.max(mc_obj.y_shifts_els)
         mc_qc_metadata["metrics"]["num_patches"] = len(mc_obj.x_shifts_els[0])
 
     # update metadata dictionary
@@ -819,15 +790,9 @@ def create_msr_output_metadata(
             metadata_es_output_dict.update(
                 {
                     "Number of cells": N,
-                    "Average event rate (Hz)": round(
-                        float(np.mean(avg_evt_rates)), 4
-                    ),
-                    "Minimum event rate (Hz)": round(
-                        float(np.min(avg_evt_rates)), 4
-                    ),
-                    "Maximum event rate (Hz)": round(
-                        float(np.max(avg_evt_rates)), 4
-                    ),
+                    "Average event rate (Hz)": round(float(np.mean(avg_evt_rates)), 4),
+                    "Minimum event rate (Hz)": round(float(np.min(avg_evt_rates)), 4),
+                    "Maximum event rate (Hz)": round(float(np.max(avg_evt_rates)), 4),
                 }
             )
             es_output_name = f"{config.ES_REG_PREFIX}.{idx_sess:03g}.isxd"

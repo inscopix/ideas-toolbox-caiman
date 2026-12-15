@@ -162,9 +162,7 @@ def _map_movie_to_preview_frame_ind(
     preview_frame_end_ts = preview_sampling_period * (preview_frame_ind + 1)
 
     # Step 2: Calculate the first movie frame that starts before the start of the preview frame.
-    movie_frame_ind = math.floor(
-        preview_frame_start_ts / movie_sampling_period
-    )
+    movie_frame_ind = math.floor(preview_frame_start_ts / movie_sampling_period)
 
     # Step 3: Starting from the first movie frame that starts before the start of the preview frame,
     # find all movie frames that occur during the duration of the preview frame.
@@ -201,9 +199,7 @@ def _map_movie_to_preview_frame_ind(
             movie_frame_contribution = (
                 movie_frame_end_ts - last_frame_end_ts
             ) / preview_sampling_period
-            preview_frame_map.append(
-                (movie_frame_ind, movie_frame_contribution)
-            )
+            preview_frame_map.append((movie_frame_ind, movie_frame_contribution))
 
             # Move on to next frame in the movie.
             movie_frame_ind += 1
@@ -217,9 +213,7 @@ def _map_movie_to_preview_frame_ind(
             movie_frame_contribution = (
                 preview_frame_end_ts - movie_frame_start_ts
             ) / preview_sampling_period
-            preview_frame_map.append(
-                (movie_frame_ind, movie_frame_contribution)
-            )
+            preview_frame_map.append((movie_frame_ind, movie_frame_contribution))
             break
 
     # Step 4: Check edge case where sometimes the last preview frame that occurs throughout the duration
@@ -257,9 +251,7 @@ def _transform_movie_to_preview_shape(
     """
     # Step 1: Check if the movie frame shape is smaller than the preview frame shape.
     # If so, return the movie frame shape.
-    if np.all(
-        [movie_frame_shape[i] <= preview_frame_shape[i] for i in range(2)]
-    ):
+    if np.all([movie_frame_shape[i] <= preview_frame_shape[i] for i in range(2)]):
         return movie_frame_shape
 
     # Step 2: Determine the dimension that needs to be scaled down
@@ -277,9 +269,7 @@ def _transform_movie_to_preview_shape(
     # Step 3: Scale the movie frame shape by the scale factor
     scaled_frame_shape = np.empty(shape=(2,), dtype=int)
     for i in range(2):
-        scaled_frame_shape[i] = round(
-            float(movie_frame_shape[i]) * scale_factor
-        )
+        scaled_frame_shape[i] = round(float(movie_frame_shape[i]) * scale_factor)
 
     return tuple(scaled_frame_shape)
 
@@ -471,7 +461,9 @@ def generate_movie_preview(
     # preview frames. In order to prevent reading the same movie frame more than
     # once, keep track of the last movie frame that was read for the previous
     # preview frame that was processed in the loop.
-    last_movie_frame_ind = None  # Index of last movie frame that was read for the previous preview frame
+    last_movie_frame_ind = (
+        None  # Index of last movie frame that was read for the previous preview frame
+    )
     last_movie_frame = None  # Frame data of the last movie frame that was read for the previous preview frame
     for preview_frame_ind in range(preview_num_frames):
         # Step 4.1: Find movie frames that occur within the current preview frame
@@ -488,9 +480,7 @@ def generate_movie_preview(
             preview_frame_map
         )  # Number of movie frames that occur within
         # the preview frame
-        for mapped_movie_frame_ind, mapped_movie_frame in enumerate(
-            preview_frame_map
-        ):
+        for mapped_movie_frame_ind, mapped_movie_frame in enumerate(preview_frame_map):
             # Step 4.2.1: Unpack data in current entry of the previw frame map.
             # Preview frame map returns a frame index, and a floating point number
             # representng the contribution that the movie frame makes to the preview frame
@@ -518,9 +508,7 @@ def generate_movie_preview(
 
                 # Read movie frame based on file type
                 if is_image_sequence:
-                    movie_frame = np.array(
-                        Image.open(input_filename[movie_frame_ind])
-                    )
+                    movie_frame = np.array(Image.open(input_filename[movie_frame_ind]))
                 elif file_extension in [".isxd", ".isxb"]:
                     movie_frame = movie.get_frame_data(movie_frame_ind)
                 elif file_extension in [".mp4", ".avi"]:
@@ -651,9 +639,7 @@ def generate_caiman_workflow_previews(
                 individual_movie_start_indices.append(
                     individual_movie_start_indices[-1] + m.timing.num_samples
                 )
-            individual_movie_start_indices = individual_movie_start_indices[
-                1:-1
-            ]
+            individual_movie_start_indices = individual_movie_start_indices[1:-1]
         else:
             individual_movie_start_indices = None
         generate_cell_set_previews(
@@ -731,9 +717,7 @@ def _plot_piecewise_rigid_shifts(mc_obj, vertical_line_indices=None):
     plt.xlabel("frame")
 
     plt.tight_layout()
-    piecewise_rigid_shifts_preview_filename = (
-        "preview_piecewise_rigid_shifts.svg"
-    )
+    piecewise_rigid_shifts_preview_filename = "preview_piecewise_rigid_shifts.svg"
     fig.savefig(
         piecewise_rigid_shifts_preview_filename,
         dpi=300,
@@ -765,9 +749,7 @@ def generate_caiman_motion_corrected_previews(
     for i in original_input_indices:
         try:
             movie_basename = Path(mc_movie_filenames[i]).stem
-            preview_filename = str(
-                Path(output_dir) / f"preview_{movie_basename}.mp4"
-            )
+            preview_filename = str(Path(output_dir) / f"preview_{movie_basename}.mp4")
 
             file_ext = Path(mc_movie_filenames[0]).suffix.lower()
             if file_ext.lower() in [".tiff", ".tif"]:
@@ -793,9 +775,7 @@ def generate_caiman_motion_corrected_previews(
     else:
         vertical_line_indices = None
 
-    _plot_rigid_shifts(
-        mc_obj=mc_obj, vertical_line_indices=vertical_line_indices
-    )
+    _plot_rigid_shifts(mc_obj=mc_obj, vertical_line_indices=vertical_line_indices)
     if mc_obj.pw_rigid:
         _plot_piecewise_rigid_shifts(
             mc_obj=mc_obj, vertical_line_indices=vertical_line_indices
@@ -842,9 +822,7 @@ def generate_initialization_images_preview(
             cax = divider.append_axes("right", size="5%", pad=0.05)
             plt.colorbar(img, cax=cax)
 
-        for i, im in enumerate(
-            [pnr_plot_img, correlation_plot_img, search_plot_img]
-        ):
+        for i, im in enumerate([pnr_plot_img, correlation_plot_img, search_plot_img]):
             add_colorbar(target_axis=ax[i], img=im)
 
         fig.tight_layout()
@@ -881,15 +859,11 @@ def generate_local_correlation_image_preview(
         ax.imshow(correlation_image, cmap="gray")
         ax.axis("off")
         fig.tight_layout()
-        fig.savefig(
-            "local_corr_img_preview.png", bbox_inches="tight", pad_inches=0.1
-        )
+        fig.savefig("local_corr_img_preview.png", bbox_inches="tight", pad_inches=0.1)
         plt.close(fig)
 
     except Exception as e:
-        logger.warning(
-            f"Correlation image preview could not be generated: {e!s}"
-        )
+        logger.warning(f"Correlation image preview could not be generated: {e!s}")
 
 
 @beartype
@@ -1146,9 +1120,9 @@ def create_registered_cells_on_unified_image_preview_figure(
     max_count = np.max(registered_counts)
 
     if max_count <= 10:
-        colors = np.vstack(
-            [plt.cm.tab10(7), plt.cm.tab10(np.setdiff1d(range(10), 7))]
-        )[:max_count, :]
+        colors = np.vstack([plt.cm.tab10(7), plt.cm.tab10(np.setdiff1d(range(10), 7))])[
+            :max_count, :
+        ]
     else:
         colors = plt.cm.turbo(np.linspace(0, 1, max_count))
     colors_dict = dict(
@@ -1337,9 +1311,7 @@ def create_registered_cells_on_each_session_image_preview_figure(
             ]
             ax.plot(*v.T, lw=1, color="gray")
         idx_color = 0
-        for idx_cell in (
-            df_assignments.loc[:, idx_session].dropna().astype(int)
-        ):
+        for idx_cell in df_assignments.loc[:, idx_session].dropna().astype(int):
             # c refers to the cell contours dictionary
             c = visualization.get_contours(
                 spatial[idx_session][:, idx_cell],
@@ -1368,9 +1340,7 @@ def create_registered_cells_on_each_session_image_preview_figure(
                 ha="center",
             )
             idx_color += 1
-        ax.set_title(
-            f"session #{idx_session + 1} - {idx_color}{title_suffix} cells"
-        )
+        ax.set_title(f"session #{idx_session + 1} - {idx_color}{title_suffix} cells")
         yend = dims[1]
         if dims[1] % ticks_step == 0:
             yend += ticks_step
@@ -1420,16 +1390,14 @@ def create_registered_yield_stacked_bars_preview_figure(
     for idx in range(n_sessions):
         assignments_tmp = assignments[~np.isnan(assignments[:, idx]), :]
         registered_counts = np.sum(~np.isnan(assignments_tmp), axis=1)
-        n_reg_sessions, counts = np.unique(
-            registered_counts, return_counts=True
-        )
+        n_reg_sessions, counts = np.unique(registered_counts, return_counts=True)
         for n_reg_sess, count in zip(n_reg_sessions, counts):
             df.loc[idx, n_reg_sess] = count
 
     if n_sessions <= 10:
-        colors = np.vstack(
-            [plt.cm.tab10(7), plt.cm.tab10(np.setdiff1d(range(10), 7))]
-        )[:n_sessions, :]
+        colors = np.vstack([plt.cm.tab10(7), plt.cm.tab10(np.setdiff1d(range(10), 7))])[
+            :n_sessions, :
+        ]
     else:
         colors = plt.cm.turbo(np.linspace(0, 1, n_sessions))
     colors_dict = dict(
@@ -1506,8 +1474,7 @@ def create_distance_matrices_histograms_preview_figure(
             (
                 np.concatenate((d_reg, d_nonreg)),
                 np.array(
-                    ["registered"] * len(d_reg)
-                    + ["non-registered"] * len(d_nonreg)
+                    ["registered"] * len(d_reg) + ["non-registered"] * len(d_nonreg)
                 ),
             )
         ).T,
@@ -1564,9 +1531,9 @@ def create_sample_registered_traces_preview_figure(
     else:
         n_sessions = len(set(rec_to_sess_lookup.values()))
 
-    df_assignments_all = df_assignments.query(
-        "n_reg_sess == @n_sessions"
-    ).reset_index(drop=True)
+    df_assignments_all = df_assignments.query("n_reg_sess == @n_sessions").reset_index(
+        drop=True
+    )
     n_reg_cells_all = len(df_assignments_all)
 
     # L and fs refer to cellset length (or duration, in samples) and
@@ -1596,9 +1563,7 @@ def create_sample_registered_traces_preview_figure(
         n_sample_cells = n_reg_cells_all
 
     idx_cells = np.sort(
-        np.random.choice(
-            np.arange(n_reg_cells_all), n_sample_cells, replace=False
-        )
+        np.random.choice(np.arange(n_reg_cells_all), n_sample_cells, replace=False)
     )
 
     range_mat = np.zeros((n_reg_cells_all, n_recs))
@@ -1643,9 +1608,7 @@ def create_sample_registered_traces_preview_figure(
                 title_str = f"session #{sess_idx + 1}"
             else:
                 sess_rec_idx = int(rec_order[idx_rec])
-                title_str = (
-                    f"session #{sess_idx + 1}\nrecording #{sess_rec_idx + 1}"
-                )
+                title_str = f"session #{sess_idx + 1}\nrecording #{sess_rec_idx + 1}"
         else:
             title_str = f"session #{idx_rec + 1}"
         ax.set_title(title_str)
@@ -1766,7 +1729,9 @@ def create_registered_eventsets_rasters_preview_figure(
                     title_str = f"session #{sess_idx + 1}"
                 else:
                     sess_rec_idx = int(rec_order[idx_rec])
-                    title_str = f"session #{sess_idx + 1}\nrecording #{sess_rec_idx + 1}"
+                    title_str = (
+                        f"session #{sess_idx + 1}\nrecording #{sess_rec_idx + 1}"
+                    )
             else:
                 title_str = f"session #{idx_rec + 1}"
             ax.set_title(title_str)
