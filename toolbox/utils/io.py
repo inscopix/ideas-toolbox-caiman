@@ -159,10 +159,7 @@ def get_footprints_from_cellset(
         A = []
         cell_names = []
         for idx in range(cs.num_cells):
-            if (
-                cs.get_cell_status(idx)
-                in use_cell_status_dict[use_cell_status]
-            ):
+            if cs.get_cell_status(idx) in use_cell_status_dict[use_cell_status]:
                 A.append(cs.get_cell_image_data(idx))
                 cell_names.append(cs.get_cell_name(idx))
         cs.flush()
@@ -202,18 +199,14 @@ def load_template_image(
     elif ext == ".isxd":
         template_img = isx.Image.read(template_path).get_data().T
     else:
-        raise IdeasError(
-            f"File format `{ext}` is not supported for template images."
-        )
+        raise IdeasError(f"File format `{ext}` is not supported for template images.")
 
     # ensure template image has float data type, otherwise downstream code
     # will break when normalizing it as `template1 /= template1.max()`
     img_dtype = template_img.dtype
     if img_dtype != float:
         template_img = template_img.astype(float)
-        logger.info(
-            f"Changed template image data type from {img_dtype} to float"
-        )
+        logger.info(f"Changed template image data type from {img_dtype} to float")
 
     # ensure template image doesn't have any NaN values, otherwise
     # downstream code will also break for the same reasons as above
@@ -262,9 +255,7 @@ def save_msr_output(
     matchings = [x + [np.nan] * (max_len - len(x)) for x in matchings]
 
     with h5py.File(msr_output_path, "w") as h5:
-        h5.create_dataset(
-            "spatial_union", data=spatial_union, dtype=np.float32
-        )
+        h5.create_dataset("spatial_union", data=spatial_union, dtype=np.float32)
         h5.create_dataset("assignments", data=assignments, dtype=np.float32)
         h5.create_dataset("matchings", data=matchings, dtype=np.float32)
         h5.create_dataset("dims", data=dims, dtype=np.float32)
@@ -296,9 +287,7 @@ def save_registered_cellsets_eventsets(
 
     cs_out_paths = []
     es_out_paths = []
-    for idx_rec, (cs_path, es_path) in enumerate(
-        zip(cellset_paths, eventset_paths)
-    ):
+    for idx_rec, (cs_path, es_path) in enumerate(zip(cellset_paths, eventset_paths)):
         if rec_to_sess_lookup is not None:
             idx_session = rec_to_sess_lookup[idx_rec]
         else:
@@ -504,9 +493,7 @@ def save_alignment_metrics_csv(
     """
     Save alignment metrics for all pairs of sessions in a .csv file.
     """
-    align_metrics_csv_path = str(
-        Path(output_dir) / config.ALIGN_METRICS_CSV_FNAME
-    )
+    align_metrics_csv_path = str(Path(output_dir) / config.ALIGN_METRICS_CSV_FNAME)
 
     columns = [
         "first_session_idx",

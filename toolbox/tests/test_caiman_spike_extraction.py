@@ -80,8 +80,7 @@ def test_caiman_spike_extraction_single_isxd_file():
     exp_timing = input_cellset.timing
     exp_spacing = input_cellset.spacing
     exp_cell_statuses = [
-        input_cellset.get_cell_status(i)
-        for i in range(input_cellset.num_cells)
+        input_cellset.get_cell_status(i) for i in range(input_cellset.num_cells)
     ]
     exp_cell_names = [
         input_cellset.get_cell_name(i) for i in range(input_cellset.num_cells)
@@ -96,18 +95,12 @@ def test_caiman_spike_extraction_single_isxd_file():
     assert denoised_cellset.spacing.num_pixels[1] == exp_width
 
     act_denoised_cellset_names = np.array(
-        [
-            denoised_cellset.get_cell_name(j)
-            for j in range(denoised_cellset.num_cells)
-        ]
+        [denoised_cellset.get_cell_name(j) for j in range(denoised_cellset.num_cells)]
     )
     assert (exp_cell_names == act_denoised_cellset_names).all()
 
     act_denoised_cellset_statuses = np.array(
-        [
-            denoised_cellset.get_cell_status(i)
-            for i in range(denoised_cellset.num_cells)
-        ]
+        [denoised_cellset.get_cell_status(i) for i in range(denoised_cellset.num_cells)]
     )
     assert (exp_cell_statuses == act_denoised_cellset_statuses).all()
 
@@ -183,12 +176,10 @@ def test_caiman_spike_extraction_isxd_movie_series():
     exp_timing0 = input_cellset0.timing
     exp_spacing0 = input_cellset0.spacing
     exp_cell_statuses = [
-        input_cellset0.get_cell_status(i)
-        for i in range(input_cellset0.num_cells)
+        input_cellset0.get_cell_status(i) for i in range(input_cellset0.num_cells)
     ]
     exp_cell_names = [
-        input_cellset0.get_cell_name(i)
-        for i in range(input_cellset0.num_cells)
+        input_cellset0.get_cell_name(i) for i in range(input_cellset0.num_cells)
     ]
     assert input_cellset0.num_cells == exp_num_cells
 
@@ -197,16 +188,10 @@ def test_caiman_spike_extraction_isxd_movie_series():
     exp_spacing1 = input_cellset1.spacing
     assert input_cellset1.num_cells == exp_num_cells
     input_cell_statuses1 = np.array(
-        [
-            input_cellset1.get_cell_status(i)
-            for i in range(input_cellset1.num_cells)
-        ]
+        [input_cellset1.get_cell_status(i) for i in range(input_cellset1.num_cells)]
     )
     input_cell_names1 = np.array(
-        [
-            input_cellset1.get_cell_name(i)
-            for i in range(input_cellset1.num_cells)
-        ]
+        [input_cellset1.get_cell_name(i) for i in range(input_cellset1.num_cells)]
     )
     assert (exp_cell_statuses == input_cell_statuses1).all()
     assert (exp_cell_names == input_cell_names1).all()
@@ -218,10 +203,7 @@ def test_caiman_spike_extraction_isxd_movie_series():
     assert denoised_cellset0.spacing.num_pixels[0] == exp_height
     assert denoised_cellset0.spacing.num_pixels[1] == exp_width
     act_denoised_cellset_names0 = np.array(
-        [
-            denoised_cellset0.get_cell_name(j)
-            for j in range(denoised_cellset0.num_cells)
-        ]
+        [denoised_cellset0.get_cell_name(j) for j in range(denoised_cellset0.num_cells)]
     )
     assert (exp_cell_names == act_denoised_cellset_names0).all()
     act_denoised_cellset_statuses0 = np.array(
@@ -240,10 +222,7 @@ def test_caiman_spike_extraction_isxd_movie_series():
     assert denoised_cellset1.spacing.num_pixels[0] == exp_height
     assert denoised_cellset1.spacing.num_pixels[1] == exp_width
     act_denoised_cellset_names1 = np.array(
-        [
-            denoised_cellset1.get_cell_name(j)
-            for j in range(denoised_cellset1.num_cells)
-        ]
+        [denoised_cellset1.get_cell_name(j) for j in range(denoised_cellset1.num_cells)]
     )
     assert (exp_cell_names == act_denoised_cellset_names1).all()
     act_denoised_cellset_statuses1 = np.array(
@@ -329,12 +308,10 @@ def test_caiman_spike_extraction_isxd_movie_series_with_unordered_inputs():
     exp_timing0 = input_cellset0.timing
     exp_spacing0 = input_cellset0.spacing
     exp_cell_statuses = [
-        input_cellset0.get_cell_status(i)
-        for i in range(input_cellset0.num_cells)
+        input_cellset0.get_cell_status(i) for i in range(input_cellset0.num_cells)
     ]
     exp_cell_names = [
-        input_cellset0.get_cell_name(i)
-        for i in range(input_cellset0.num_cells)
+        input_cellset0.get_cell_name(i) for i in range(input_cellset0.num_cells)
     ]
     assert input_cellset0.num_cells == exp_num_cells
 
@@ -343,16 +320,10 @@ def test_caiman_spike_extraction_isxd_movie_series_with_unordered_inputs():
     exp_spacing1 = input_cellset1.spacing
     assert input_cellset1.num_cells == exp_num_cells
     input_cell_statuses1 = np.array(
-        [
-            input_cellset1.get_cell_status(i)
-            for i in range(input_cellset1.num_cells)
-        ]
+        [input_cellset1.get_cell_status(i) for i in range(input_cellset1.num_cells)]
     )
     input_cell_names1 = np.array(
-        [
-            input_cellset1.get_cell_name(i)
-            for i in range(input_cellset1.num_cells)
-        ]
+        [input_cellset1.get_cell_name(i) for i in range(input_cellset1.num_cells)]
     )
     assert (exp_cell_statuses == input_cell_statuses1).all()
     assert (exp_cell_names == input_cell_names1).all()
@@ -364,10 +335,7 @@ def test_caiman_spike_extraction_isxd_movie_series_with_unordered_inputs():
     assert denoised_cellset0.spacing.num_pixels[0] == exp_height
     assert denoised_cellset0.spacing.num_pixels[1] == exp_width
     act_denoised_cellset_names0 = np.array(
-        [
-            denoised_cellset0.get_cell_name(j)
-            for j in range(denoised_cellset0.num_cells)
-        ]
+        [denoised_cellset0.get_cell_name(j) for j in range(denoised_cellset0.num_cells)]
     )
     assert (exp_cell_names == act_denoised_cellset_names0).all()
     act_denoised_cellset_statuses0 = np.array(
@@ -386,10 +354,7 @@ def test_caiman_spike_extraction_isxd_movie_series_with_unordered_inputs():
     assert denoised_cellset1.spacing.num_pixels[0] == exp_height
     assert denoised_cellset1.spacing.num_pixels[1] == exp_width
     act_denoised_cellset_names1 = np.array(
-        [
-            denoised_cellset1.get_cell_name(j)
-            for j in range(denoised_cellset1.num_cells)
-        ]
+        [denoised_cellset1.get_cell_name(j) for j in range(denoised_cellset1.num_cells)]
     )
     assert (exp_cell_names == act_denoised_cellset_names1).all()
     act_denoised_cellset_statuses1 = np.array(

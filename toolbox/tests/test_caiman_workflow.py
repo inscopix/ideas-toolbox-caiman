@@ -53,9 +53,7 @@ def clean_up():
 def test_caiman_cnmfe_workflow_single_1p_tif_movie_params_from_file():
     """Verify that the CaImAn CNMF-E workflow can be applied to a 1P tif movie using parameters obtained from a json file."""
     input_movie_files = [os.path.join(DATA_DIR, "data_endoscope.tif")]
-    input_parameters_file = [
-        os.path.join(DATA_DIR, "params_demo_pipeline_cnmfE.json")
-    ]
+    input_parameters_file = [os.path.join(DATA_DIR, "params_demo_pipeline_cnmfE.json")]
 
     caiman_workflow(
         input_movie_files=input_movie_files,
@@ -124,9 +122,7 @@ def test_caiman_cnmfe_workflow_single_1p_tif_movie_params_from_file():
     exp_spacing = isx.Spacing(num_pixels=(exp_height, exp_width))
 
     raw_cellset = isx.CellSet.read("cellset_raw.000.isxd")
-    np.testing.assert_allclose(
-        raw_cellset.num_cells, exp_num_cells, atol=5, rtol=0.0
-    )
+    np.testing.assert_allclose(raw_cellset.num_cells, exp_num_cells, atol=5, rtol=0.0)
     assert raw_cellset.timing.num_samples == exp_num_frames
     assert raw_cellset.spacing.num_pixels[0] == exp_height
     assert raw_cellset.spacing.num_pixels[1] == exp_width
@@ -149,19 +145,14 @@ def test_caiman_cnmfe_workflow_single_1p_tif_movie_params_from_file():
     assert denoised_cellset.get_cell_name(0) == exp_cell0_name
     assert denoised_cellset.get_cell_name(3) == exp_cell3_name
     denoised_cellset_statuses = np.array(
-        [
-            denoised_cellset.get_cell_status(i)
-            for i in range(denoised_cellset.num_cells)
-        ]
+        [denoised_cellset.get_cell_status(i) for i in range(denoised_cellset.num_cells)]
     )
     assert (exp_cell_statuses == denoised_cellset_statuses).all()
     assert exp_timing == denoised_cellset.timing
     assert exp_spacing == denoised_cellset.spacing
 
     eventset = isx.EventSet.read("neural_events.000.isxd")
-    np.testing.assert_allclose(
-        eventset.num_cells, exp_num_cells, atol=5, rtol=0.0
-    )
+    np.testing.assert_allclose(eventset.num_cells, exp_num_cells, atol=5, rtol=0.0)
     assert eventset.timing.num_samples == exp_num_frames
     assert eventset.get_cell_name(0) == exp_cell0_name
     assert eventset.get_cell_name(3) == exp_cell3_name
@@ -252,10 +243,7 @@ def test_caiman_cnmfe_workflow_single_1p_tif_movie_params_from_default_user_spec
     assert denoised_cellset.get_cell_name(0) == exp_cell0_name
     assert denoised_cellset.get_cell_name(3) == exp_cell3_name
     denoised_cellset_statuses = np.array(
-        [
-            denoised_cellset.get_cell_status(i)
-            for i in range(denoised_cellset.num_cells)
-        ]
+        [denoised_cellset.get_cell_status(i) for i in range(denoised_cellset.num_cells)]
     )
     assert (exp_cell_statuses == denoised_cellset_statuses).all()
     assert exp_timing == denoised_cellset.timing
@@ -271,9 +259,7 @@ def test_caiman_cnmfe_workflow_single_1p_tif_movie_params_from_default_user_spec
 
 def test_caiman_cnmfe_workflow_no_cells_identified():
     """Verify that the CaImAn CNMF-E workflow correctly handle scenario where no cells are identified."""
-    input_movie_files = [
-        os.path.join(DATA_DIR, "movie_part1_108x123x100.isxd")
-    ]
+    input_movie_files = [os.path.join(DATA_DIR, "movie_part1_108x123x100.isxd")]
 
     with pytest.raises(IdeasError) as e:
         caiman_workflow(
@@ -287,9 +273,7 @@ def test_caiman_cnmfe_workflow_no_cells_identified():
 
 def test_caiman_cnmfe_workflow_single_isxd_file():
     """Verify that the CaImAn CNMF-E workflow correctly identifies cells in a single ISXD movie."""
-    input_movie_files = [
-        os.path.join(DATA_DIR, "movie_part1_108x123x100.isxd")
-    ]
+    input_movie_files = [os.path.join(DATA_DIR, "movie_part1_108x123x100.isxd")]
 
     caiman_workflow(
         input_movie_files=input_movie_files,
@@ -371,10 +355,7 @@ def test_caiman_cnmfe_workflow_single_isxd_file():
     assert denoised_cellset.get_cell_name(0) == exp_cell0_name
     assert denoised_cellset.get_cell_name(3) == exp_cell3_name
     denoised_cellset_statuses = np.array(
-        [
-            denoised_cellset.get_cell_status(i)
-            for i in range(denoised_cellset.num_cells)
-        ]
+        [denoised_cellset.get_cell_status(i) for i in range(denoised_cellset.num_cells)]
     )
     assert (exp_cell_statuses == denoised_cellset_statuses).all()
     assert exp_timing == denoised_cellset.timing
@@ -481,10 +462,7 @@ def test_caiman_cnmfe_workflow_isxd_movie_series():
     assert raw_cellset0.get_cell_name(0) == exp_cell0_name
     assert raw_cellset0.get_cell_name(3) == exp_cell3_name
     raw_cellset0_statuses = np.array(
-        [
-            raw_cellset0.get_cell_status(i)
-            for i in range(raw_cellset0.num_cells)
-        ]
+        [raw_cellset0.get_cell_status(i) for i in range(raw_cellset0.num_cells)]
     )
     assert (exp_cell_statuses == raw_cellset0_statuses).all()
     assert exp_timing0 == raw_cellset0.timing
@@ -523,10 +501,7 @@ def test_caiman_cnmfe_workflow_isxd_movie_series():
     assert raw_cellset1.get_cell_name(0) == exp_cell0_name
     assert raw_cellset1.get_cell_name(3) == exp_cell3_name
     raw_cellset1_statuses = np.array(
-        [
-            raw_cellset1.get_cell_status(i)
-            for i in range(raw_cellset1.num_cells)
-        ]
+        [raw_cellset1.get_cell_status(i) for i in range(raw_cellset1.num_cells)]
     )
     assert (exp_cell_statuses == raw_cellset1_statuses).all()
     assert exp_timing1 == raw_cellset1.timing
@@ -559,9 +534,7 @@ def test_caiman_cnmfe_workflow_isxd_movie_series():
 
 def test_caiman_cnmfe_workflow_single_tiff_file():
     """Verify that the CaImAn CNMF-E workflow correctly identifies cells in a single TIFF movie."""
-    input_movie_files = [
-        os.path.join(DATA_DIR, "movie_part1_108x123x100.tiff")
-    ]
+    input_movie_files = [os.path.join(DATA_DIR, "movie_part1_108x123x100.tiff")]
 
     caiman_workflow(
         input_movie_files=input_movie_files,
@@ -913,10 +886,7 @@ def test_caiman_cnmf_workflow_single_2p_tif_movie_params_from_default_user_speci
     assert denoised_cellset.get_cell_name(0) == exp_cell0_name
     assert denoised_cellset.get_cell_name(3) == exp_cell3_name
     denoised_cellset_statuses = np.array(
-        [
-            denoised_cellset.get_cell_status(i)
-            for i in range(denoised_cellset.num_cells)
-        ]
+        [denoised_cellset.get_cell_status(i) for i in range(denoised_cellset.num_cells)]
     )
     assert (exp_cell_statuses == denoised_cellset_statuses).all()
     assert exp_timing == denoised_cellset.timing
@@ -933,9 +903,7 @@ def test_caiman_cnmf_workflow_single_2p_tif_movie_params_from_default_user_speci
 def test_caiman_cnmf_workflow_single_2p_tif_movie_params_from_file():
     """Verify that the CaImAn CNMF workflow can be applied to a 2P tif movie using parameters obtained from a json file."""
     input_movie_files = [os.path.join(DATA_DIR, "demoMovie.tif")]
-    input_parameters_file = [
-        os.path.join(DATA_DIR, "params_demo_pipeline.json")
-    ]
+    input_parameters_file = [os.path.join(DATA_DIR, "params_demo_pipeline.json")]
 
     caiman_workflow(
         input_movie_files=input_movie_files,
@@ -1017,10 +985,7 @@ def test_caiman_cnmf_workflow_single_2p_tif_movie_params_from_file():
     assert denoised_cellset.get_cell_name(0) == exp_cell0_name
     assert denoised_cellset.get_cell_name(3) == exp_cell3_name
     denoised_cellset_statuses = np.array(
-        [
-            denoised_cellset.get_cell_status(i)
-            for i in range(denoised_cellset.num_cells)
-        ]
+        [denoised_cellset.get_cell_status(i) for i in range(denoised_cellset.num_cells)]
     )
     assert (exp_cell_statuses == denoised_cellset_statuses).all()
     assert exp_timing == denoised_cellset.timing
@@ -1123,10 +1088,7 @@ def test_caiman_cnmfe_workflow_single_avi_movie():
     assert denoised_cellset.get_cell_name(0) == exp_cell0_name
     assert denoised_cellset.get_cell_name(3) == exp_cell3_name
     denoised_cellset_statuses = np.array(
-        [
-            denoised_cellset.get_cell_status(i)
-            for i in range(denoised_cellset.num_cells)
-        ]
+        [denoised_cellset.get_cell_status(i) for i in range(denoised_cellset.num_cells)]
     )
     assert (exp_cell_statuses == denoised_cellset_statuses).all()
     assert exp_timing == denoised_cellset.timing

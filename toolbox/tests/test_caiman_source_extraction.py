@@ -50,9 +50,7 @@ def clean_up():
 
 def test_caiman_source_extraction_no_cells_identified():
     """Verify that the CaImAn source extraction algorithm correctly handle scenario where no cells are identified."""
-    input_movie_files = [
-        os.path.join(DATA_DIR, "movie_part1_108x123x100.isxd")
-    ]
+    input_movie_files = [os.path.join(DATA_DIR, "movie_part1_108x123x100.isxd")]
 
     with pytest.raises(IdeasError) as e:
         source_extraction(
@@ -66,9 +64,7 @@ def test_caiman_source_extraction_no_cells_identified():
 
 def test_caiman_source_extraction_single_isxd_file():
     """Verify that the CaImAn source extraction correctly identifies cells in a single ISXD movie."""
-    input_movie_files = [
-        os.path.join(DATA_DIR, "movie_part1_108x123x100.isxd")
-    ]
+    input_movie_files = [os.path.join(DATA_DIR, "movie_part1_108x123x100.isxd")]
 
     source_extraction(
         input_movie_files=input_movie_files,
@@ -141,10 +137,7 @@ def test_caiman_source_extraction_single_isxd_file():
     assert denoised_cellset.get_cell_name(0) == exp_cell0_name
     assert denoised_cellset.get_cell_name(3) == exp_cell3_name
     denoised_cellset_statuses = np.array(
-        [
-            denoised_cellset.get_cell_status(i)
-            for i in range(denoised_cellset.num_cells)
-        ]
+        [denoised_cellset.get_cell_status(i) for i in range(denoised_cellset.num_cells)]
     )
     assert (exp_cell_statuses == denoised_cellset_statuses).all()
     assert exp_timing == denoised_cellset.timing
@@ -165,9 +158,7 @@ def test_caiman_source_extraction_isxd_movie_series():
         os.path.join(DATA_DIR, "movie_part2_108x123x63.isxd"),
     ]
 
-    source_extraction(
-        input_movie_files=input_movie_files, min_corr=0.5, min_pnr=5
-    )
+    source_extraction(input_movie_files=input_movie_files, min_corr=0.5, min_pnr=5)
 
     # validate existence of output files
     output_dir = os.getcwd()
@@ -235,10 +226,7 @@ def test_caiman_source_extraction_isxd_movie_series():
     assert raw_cellset0.get_cell_name(0) == exp_cell0_name
     assert raw_cellset0.get_cell_name(3) == exp_cell3_name
     raw_cellset0_statuses = np.array(
-        [
-            raw_cellset0.get_cell_status(i)
-            for i in range(raw_cellset0.num_cells)
-        ]
+        [raw_cellset0.get_cell_status(i) for i in range(raw_cellset0.num_cells)]
     )
     assert (exp_cell_statuses == raw_cellset0_statuses).all()
     assert exp_timing0 == raw_cellset0.timing
@@ -277,10 +265,7 @@ def test_caiman_source_extraction_isxd_movie_series():
     assert raw_cellset1.get_cell_name(0) == exp_cell0_name
     assert raw_cellset1.get_cell_name(3) == exp_cell3_name
     raw_cellset1_statuses = np.array(
-        [
-            raw_cellset1.get_cell_status(i)
-            for i in range(raw_cellset1.num_cells)
-        ]
+        [raw_cellset1.get_cell_status(i) for i in range(raw_cellset1.num_cells)]
     )
     assert (exp_cell_statuses == raw_cellset1_statuses).all()
     assert exp_timing1 == raw_cellset1.timing
@@ -313,9 +298,7 @@ def test_caiman_source_extraction_isxd_movie_series():
 
 def test_caiman_source_extraction_single_tiff_file():
     """Verify that the CaImAn source extraction correctly identifies cells in a single TIFF movie."""
-    input_movie_files = [
-        os.path.join(DATA_DIR, "movie_part1_108x123x100.tiff")
-    ]
+    input_movie_files = [os.path.join(DATA_DIR, "movie_part1_108x123x100.tiff")]
 
     source_extraction(
         input_movie_files=input_movie_files,
@@ -483,10 +466,7 @@ def test_caiman_source_extraction_single_avi_movie():
     assert denoised_cellset.get_cell_name(0) == exp_cell0_name
     assert denoised_cellset.get_cell_name(3) == exp_cell3_name
     denoised_cellset_statuses = np.array(
-        [
-            denoised_cellset.get_cell_status(i)
-            for i in range(denoised_cellset.num_cells)
-        ]
+        [denoised_cellset.get_cell_status(i) for i in range(denoised_cellset.num_cells)]
     )
     assert (exp_cell_statuses == denoised_cellset_statuses).all()
     assert exp_timing == denoised_cellset.timing
@@ -502,12 +482,8 @@ def test_caiman_source_extraction_single_avi_movie():
 
 def test_caiman_source_extraction_params_from_file():
     """Verify that the CaImAn source extraction can be applied to a movie using parameters obtained from a json file."""
-    input_movie_files = [
-        os.path.join(DATA_DIR, "movie_part1_108x123x100.isxd")
-    ]
-    input_parameters_file = [
-        os.path.join(DATA_DIR, "params_source_extraction.json")
-    ]
+    input_movie_files = [os.path.join(DATA_DIR, "movie_part1_108x123x100.isxd")]
+    input_parameters_file = [os.path.join(DATA_DIR, "params_source_extraction.json")]
 
     source_extraction(
         input_movie_files=input_movie_files,
@@ -581,10 +557,7 @@ def test_caiman_source_extraction_params_from_file():
     assert denoised_cellset.get_cell_name(0) == exp_cell0_name
     assert denoised_cellset.get_cell_name(3) == exp_cell3_name
     denoised_cellset_statuses = np.array(
-        [
-            denoised_cellset.get_cell_status(i)
-            for i in range(denoised_cellset.num_cells)
-        ]
+        [denoised_cellset.get_cell_status(i) for i in range(denoised_cellset.num_cells)]
     )
     assert (exp_cell_statuses == denoised_cellset_statuses).all()
     assert exp_timing == denoised_cellset.timing
@@ -606,9 +579,7 @@ def test_caiman_source_extraction_isxd_extra_properties():
         os.path.join(DATA_DIR, "movie_part2_108x123x63.isxd"),
     ]
 
-    source_extraction(
-        input_movie_files=input_movie_files, min_corr=0.5, min_pnr=5
-    )
+    source_extraction(input_movie_files=input_movie_files, min_corr=0.5, min_pnr=5)
 
     input_movie0_metadata = read_isxd_metadata(input_movie_files[0])
     input_movie1_metadata = read_isxd_metadata(input_movie_files[1])

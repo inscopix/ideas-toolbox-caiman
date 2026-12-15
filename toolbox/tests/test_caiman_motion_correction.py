@@ -110,12 +110,8 @@ def test_caiman_motion_correction_single_2p_tif_file_with_user_specified_params(
         "y_shifts_els",
     ]
     assert act_qc_data["movie_index"].to_list() == [0] * len(act_qc_data)
-    assert act_qc_data["movie_frame_index"].to_list() == list(
-        range(len(act_qc_data))
-    )
-    assert act_qc_data["series_frame_index"].to_list() == list(
-        range(len(act_qc_data))
-    )
+    assert act_qc_data["movie_frame_index"].to_list() == list(range(len(act_qc_data)))
+    assert act_qc_data["series_frame_index"].to_list() == list(range(len(act_qc_data)))
 
     # validate output metadata
     with open("output_metadata.json") as f:
@@ -233,12 +229,8 @@ def test_caiman_motion_correction_single_2p_tif_file_with_unused_json_params_fil
         "y_shifts_els",
     ]
     assert act_qc_data["movie_index"].to_list() == [0] * len(act_qc_data)
-    assert act_qc_data["movie_frame_index"].to_list() == list(
-        range(len(act_qc_data))
-    )
-    assert act_qc_data["series_frame_index"].to_list() == list(
-        range(len(act_qc_data))
-    )
+    assert act_qc_data["movie_frame_index"].to_list() == list(range(len(act_qc_data)))
+    assert act_qc_data["series_frame_index"].to_list() == list(range(len(act_qc_data)))
 
     # validate output metadata
     with open("output_metadata.json") as f:
@@ -357,12 +349,8 @@ def test_caiman_motion_correction_single_2p_tif_file_with_json_params_file():
         "y_shifts_els",
     ]
     assert act_qc_data["movie_index"].to_list() == [0] * len(act_qc_data)
-    assert act_qc_data["movie_frame_index"].to_list() == list(
-        range(len(act_qc_data))
-    )
-    assert act_qc_data["series_frame_index"].to_list() == list(
-        range(len(act_qc_data))
-    )
+    assert act_qc_data["movie_frame_index"].to_list() == list(range(len(act_qc_data)))
+    assert act_qc_data["series_frame_index"].to_list() == list(range(len(act_qc_data)))
 
     # validate output metadata
     with open("output_metadata.json") as f:
@@ -478,12 +466,8 @@ def test_caiman_motion_correction_1p_tif_file_pw_rigid_with_user_specified_param
         "y_shifts_els",
     ]
     assert act_qc_data["movie_index"].to_list() == [0] * len(act_qc_data)
-    assert act_qc_data["movie_frame_index"].to_list() == list(
-        range(len(act_qc_data))
-    )
-    assert act_qc_data["series_frame_index"].to_list() == list(
-        range(len(act_qc_data))
-    )
+    assert act_qc_data["movie_frame_index"].to_list() == list(range(len(act_qc_data)))
+    assert act_qc_data["series_frame_index"].to_list() == list(range(len(act_qc_data)))
 
     # validate output metadata
     with open("output_metadata.json") as f:
@@ -515,9 +499,7 @@ def test_caiman_motion_correction_1p_tif_file_rigid_with_user_specified_params()
     """Verify that the CaImAn rigid motion correction algorithm can be applied
     to a 1P tif movie using user-specified parameters.
     """
-    input_movie_files = [
-        os.path.join(DATA_DIR, "movie_part1_108x123x100.tiff")
-    ]
+    input_movie_files = [os.path.join(DATA_DIR, "movie_part1_108x123x100.tiff")]
 
     motion_correction(
         input_movie_files=input_movie_files,
@@ -566,12 +548,8 @@ def test_caiman_motion_correction_1p_tif_file_rigid_with_user_specified_params()
         "y_shifts_rig",
     ]
     assert act_qc_data["movie_index"].to_list() == [0] * len(act_qc_data)
-    assert act_qc_data["movie_frame_index"].to_list() == list(
-        range(len(act_qc_data))
-    )
-    assert act_qc_data["series_frame_index"].to_list() == list(
-        range(len(act_qc_data))
-    )
+    assert act_qc_data["movie_frame_index"].to_list() == list(range(len(act_qc_data)))
+    assert act_qc_data["series_frame_index"].to_list() == list(range(len(act_qc_data)))
 
     # validate output metadata
     with open("output_metadata.json") as f:
@@ -598,9 +576,7 @@ def test_caiman_motion_correction_single_isxd_file_with_user_specified_params():
     """Verify that the CaImAn motion correction algorithm can be applied to
     a ISXD movie using user-specified parameters.
     """
-    input_movie_files = [
-        os.path.join(DATA_DIR, "movie_part1_108x123x100.isxd")
-    ]
+    input_movie_files = [os.path.join(DATA_DIR, "movie_part1_108x123x100.isxd")]
 
     motion_correction(
         input_movie_files=input_movie_files,
@@ -654,12 +630,8 @@ def test_caiman_motion_correction_single_isxd_file_with_user_specified_params():
         "y_shifts_els",
     ]
     assert act_qc_data["movie_index"].to_list() == [0] * len(act_qc_data)
-    assert act_qc_data["movie_frame_index"].to_list() == list(
-        range(len(act_qc_data))
-    )
-    assert act_qc_data["series_frame_index"].to_list() == list(
-        range(len(act_qc_data))
-    )
+    assert act_qc_data["movie_frame_index"].to_list() == list(range(len(act_qc_data)))
+    assert act_qc_data["series_frame_index"].to_list() == list(range(len(act_qc_data)))
 
 
 def test_caiman_motion_correction_single_avi_file_with_user_specified_params():
@@ -668,9 +640,7 @@ def test_caiman_motion_correction_single_avi_file_with_user_specified_params():
     """
     input_movie_files = [os.path.join(DATA_DIR, "movie_part2_108x122x126.avi")]
 
-    motion_correction(
-        input_movie_files=input_movie_files, output_movie_format="isxd"
-    )
+    motion_correction(input_movie_files=input_movie_files, output_movie_format="isxd")
 
     # validate existence of output files
     output_dir = os.getcwd()
@@ -715,12 +685,8 @@ def test_caiman_motion_correction_single_avi_file_with_user_specified_params():
         "y_shifts_els",
     ]
     assert act_qc_data["movie_index"].to_list() == [0] * len(act_qc_data)
-    assert act_qc_data["movie_frame_index"].to_list() == list(
-        range(len(act_qc_data))
-    )
-    assert act_qc_data["series_frame_index"].to_list() == list(
-        range(len(act_qc_data))
-    )
+    assert act_qc_data["movie_frame_index"].to_list() == list(range(len(act_qc_data)))
+    assert act_qc_data["series_frame_index"].to_list() == list(range(len(act_qc_data)))
 
 
 def test_caiman_motion_correction_isxd_movie_series_piecewise_rigid():
@@ -796,9 +762,9 @@ def test_caiman_motion_correction_isxd_movie_series_piecewise_rigid():
         "y_shifts_els",
     ]
     assert act_qc_data["movie_index"].to_list() == [0] * 100 + [1] * 63
-    assert act_qc_data["movie_frame_index"].to_list() == list(
-        range(100)
-    ) + list(range(63))
+    assert act_qc_data["movie_frame_index"].to_list() == list(range(100)) + list(
+        range(63)
+    )
     assert act_qc_data["series_frame_index"].to_list() == list(range(163))
 
     # validate output metadata
@@ -949,9 +915,9 @@ def test_caiman_motion_correction_isxd_movie_series_rigid():
         "y_shifts_rig",
     ]
     assert act_qc_data["movie_index"].to_list() == [0] * 63 + [1] * 100
-    assert act_qc_data["movie_frame_index"].to_list() == list(
-        range(63)
-    ) + list(range(100))
+    assert act_qc_data["movie_frame_index"].to_list() == list(range(63)) + list(
+        range(100)
+    )
     assert act_qc_data["series_frame_index"].to_list() == list(range(163))
 
     # validate output metadata
@@ -1108,9 +1074,9 @@ def test_caiman_motion_correction_tiff_movie_series():
         "y_shifts_els",
     ]
     assert act_qc_data["movie_index"].to_list() == [0] * 100 + [1] * 63
-    assert act_qc_data["movie_frame_index"].to_list() == list(
-        range(100)
-    ) + list(range(63))
+    assert act_qc_data["movie_frame_index"].to_list() == list(range(100)) + list(
+        range(63)
+    )
     assert act_qc_data["series_frame_index"].to_list() == list(range(163))
 
     # validate output metadata
@@ -1246,21 +1212,15 @@ def test_caiman_motion_correction_avi_movie_series():
     output_movie_fps0 = 1.0 / mc_movie_part0.timing.period.secs_float
     assert input_movie_fps0 == 2 * output_movie_fps0
 
-    input_movie_frame_count0 = int(
-        input_movie_cap0.get(cv2.CAP_PROP_FRAME_COUNT)
-    )
+    input_movie_frame_count0 = int(input_movie_cap0.get(cv2.CAP_PROP_FRAME_COUNT))
     output_movie_frame_count0 = mc_movie_part0.timing.num_samples
     assert input_movie_frame_count0 == output_movie_frame_count0
 
-    input_movie_frame_height0 = int(
-        input_movie_cap0.get(cv2.CAP_PROP_FRAME_HEIGHT)
-    )
+    input_movie_frame_height0 = int(input_movie_cap0.get(cv2.CAP_PROP_FRAME_HEIGHT))
     output_movie_frame_height0 = mc_movie_part0.spacing.num_pixels[0]
     assert input_movie_frame_height0 == output_movie_frame_height0
 
-    input_movie_frame_width0 = int(
-        input_movie_cap0.get(cv2.CAP_PROP_FRAME_WIDTH)
-    )
+    input_movie_frame_width0 = int(input_movie_cap0.get(cv2.CAP_PROP_FRAME_WIDTH))
     output_movie_frame_width0 = mc_movie_part0.spacing.num_pixels[1]
     assert input_movie_frame_width0 == output_movie_frame_width0
 
@@ -1272,21 +1232,15 @@ def test_caiman_motion_correction_avi_movie_series():
     output_movie_fps1 = 1.0 / mc_movie_part1.timing.period.secs_float
     assert input_movie_fps1 == 2 * output_movie_fps1
 
-    input_movie_frame_count1 = int(
-        input_movie_cap1.get(cv2.CAP_PROP_FRAME_COUNT)
-    )
+    input_movie_frame_count1 = int(input_movie_cap1.get(cv2.CAP_PROP_FRAME_COUNT))
     output_movie_frame_count1 = mc_movie_part1.timing.num_samples
     assert input_movie_frame_count1 == output_movie_frame_count1
 
-    input_movie_frame_height1 = int(
-        input_movie_cap1.get(cv2.CAP_PROP_FRAME_HEIGHT)
-    )
+    input_movie_frame_height1 = int(input_movie_cap1.get(cv2.CAP_PROP_FRAME_HEIGHT))
     output_movie_frame_height1 = mc_movie_part1.spacing.num_pixels[0]
     assert input_movie_frame_height1 == output_movie_frame_height1
 
-    input_movie_frame_width1 = int(
-        input_movie_cap1.get(cv2.CAP_PROP_FRAME_WIDTH)
-    )
+    input_movie_frame_width1 = int(input_movie_cap1.get(cv2.CAP_PROP_FRAME_WIDTH))
     output_movie_frame_width1 = mc_movie_part1.spacing.num_pixels[1]
     assert input_movie_frame_width1 == output_movie_frame_width1
 
@@ -1305,9 +1259,9 @@ def test_caiman_motion_correction_avi_movie_series():
         "y_shifts_els",
     ]
     assert act_qc_data["movie_index"].to_list() == [0] * 200 + [1] * 126
-    assert act_qc_data["movie_frame_index"].to_list() == list(
-        range(200)
-    ) + list(range(126))
+    assert act_qc_data["movie_frame_index"].to_list() == list(range(200)) + list(
+        range(126)
+    )
     assert act_qc_data["series_frame_index"].to_list() == list(range(326))
 
     # validate output metadata
@@ -1383,9 +1337,7 @@ def test_caiman_motion_correction_single_input_isxd_file_single_output_tiff_file
     """Verify that the CaImAn motion correction algorithm can be applied to
     a ISXD movie and produce a corresponding TIFF output file.
     """
-    input_movie_files = [
-        os.path.join(DATA_DIR, "movie_part1_108x123x100.isxd")
-    ]
+    input_movie_files = [os.path.join(DATA_DIR, "movie_part1_108x123x100.isxd")]
 
     motion_correction(
         input_movie_files=input_movie_files,
@@ -1431,21 +1383,15 @@ def test_caiman_motion_correction_single_input_isxd_file_single_output_tiff_file
         "y_shifts_els",
     ]
     assert act_qc_data["movie_index"].to_list() == [0] * len(act_qc_data)
-    assert act_qc_data["movie_frame_index"].to_list() == list(
-        range(len(act_qc_data))
-    )
-    assert act_qc_data["series_frame_index"].to_list() == list(
-        range(len(act_qc_data))
-    )
+    assert act_qc_data["movie_frame_index"].to_list() == list(range(len(act_qc_data)))
+    assert act_qc_data["series_frame_index"].to_list() == list(range(len(act_qc_data)))
 
 
 def test_caiman_motion_correction_single_input_isxd_file_single_output_avi_file():
     """Verify that the CaImAn motion correction algorithm can be applied to
     a ISXD movie and produce a corresponding AVI output file.
     """
-    input_movie_files = [
-        os.path.join(DATA_DIR, "movie_part1_108x123x100.isxd")
-    ]
+    input_movie_files = [os.path.join(DATA_DIR, "movie_part1_108x123x100.isxd")]
 
     motion_correction(
         input_movie_files=input_movie_files,
@@ -1489,21 +1435,15 @@ def test_caiman_motion_correction_single_input_isxd_file_single_output_avi_file(
         "y_shifts_rig",
     ]
     assert act_qc_data["movie_index"].to_list() == [0] * len(act_qc_data)
-    assert act_qc_data["movie_frame_index"].to_list() == list(
-        range(len(act_qc_data))
-    )
-    assert act_qc_data["series_frame_index"].to_list() == list(
-        range(len(act_qc_data))
-    )
+    assert act_qc_data["movie_frame_index"].to_list() == list(range(len(act_qc_data)))
+    assert act_qc_data["series_frame_index"].to_list() == list(range(len(act_qc_data)))
 
 
 def test_caiman_motion_correction_single_tiff_file_single_output_avi_file():
     """Verify that the CaImAn motion correction algorithm can be applied to
     a TIFF movie and produce a corresponding AVI output file.
     """
-    input_movie_files = [
-        os.path.join(DATA_DIR, "movie_part1_108x123x100.tiff")
-    ]
+    input_movie_files = [os.path.join(DATA_DIR, "movie_part1_108x123x100.tiff")]
 
     motion_correction(
         input_movie_files=input_movie_files,
@@ -1547,12 +1487,8 @@ def test_caiman_motion_correction_single_tiff_file_single_output_avi_file():
         "y_shifts_rig",
     ]
     assert act_qc_data["movie_index"].to_list() == [0] * len(act_qc_data)
-    assert act_qc_data["movie_frame_index"].to_list() == list(
-        range(len(act_qc_data))
-    )
-    assert act_qc_data["series_frame_index"].to_list() == list(
-        range(len(act_qc_data))
-    )
+    assert act_qc_data["movie_frame_index"].to_list() == list(range(len(act_qc_data)))
+    assert act_qc_data["series_frame_index"].to_list() == list(range(len(act_qc_data)))
 
 
 def test_caiman_motion_correction_single_avi_file_single_output_tiff_file():
@@ -1602,12 +1538,8 @@ def test_caiman_motion_correction_single_avi_file_single_output_tiff_file():
         "y_shifts_rig",
     ]
     assert act_qc_data["movie_index"].to_list() == [0] * len(act_qc_data)
-    assert act_qc_data["movie_frame_index"].to_list() == list(
-        range(len(act_qc_data))
-    )
-    assert act_qc_data["series_frame_index"].to_list() == list(
-        range(len(act_qc_data))
-    )
+    assert act_qc_data["movie_frame_index"].to_list() == list(range(len(act_qc_data)))
+    assert act_qc_data["series_frame_index"].to_list() == list(range(len(act_qc_data)))
 
 
 def test_caiman_motion_correction_tiff_movie_series_to_avi_output():
@@ -1667,9 +1599,9 @@ def test_caiman_motion_correction_tiff_movie_series_to_avi_output():
         "y_shifts_rig",
     ]
     assert act_qc_data["movie_index"].to_list() == [0] * 100 + [1] * 63
-    assert act_qc_data["movie_frame_index"].to_list() == list(
-        range(100)
-    ) + list(range(63))
+    assert act_qc_data["movie_frame_index"].to_list() == list(range(100)) + list(
+        range(63)
+    )
     assert act_qc_data["series_frame_index"].to_list() == list(range(163))
 
     # validate output metadata
@@ -1761,9 +1693,9 @@ def test_caiman_motion_correction_avi_movie_series_to_tiff_output():
         "y_shifts_rig",
     ]
     assert act_qc_data["movie_index"].to_list() == [0] * 200 + [1] * 126
-    assert act_qc_data["movie_frame_index"].to_list() == list(
-        range(200)
-    ) + list(range(126))
+    assert act_qc_data["movie_frame_index"].to_list() == list(range(200)) + list(
+        range(126)
+    )
     assert act_qc_data["series_frame_index"].to_list() == list(range(326))
 
     # validate output metadata
@@ -1868,12 +1800,10 @@ def test_caiman_motion_correction_isxd_movie_series_correct_order():
         "x_shifts_els",
         "y_shifts_els",
     ]
-    assert (
-        act_qc_data["movie_index"].to_list() == [0] * 95 + [1] * 34 + [2] * 100
-    )
-    assert act_qc_data["movie_frame_index"].to_list() == list(
-        range(95)
-    ) + list(range(34)) + list(range(100))
+    assert act_qc_data["movie_index"].to_list() == [0] * 95 + [1] * 34 + [2] * 100
+    assert act_qc_data["movie_frame_index"].to_list() == list(range(95)) + list(
+        range(34)
+    ) + list(range(100))
     assert act_qc_data["series_frame_index"].to_list() == list(range(229))
 
     # validate output metadata

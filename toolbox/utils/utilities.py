@@ -40,15 +40,11 @@ def read_isxc_metadata(input_filename):
             isx_comp_desc_offset = 32
 
             # multiplied by 2 since there are 2 descriptors (frame and meta data)
-            session_offset_location = (
-                frame_count_location + isx_comp_desc_offset * 2
-            )
+            session_offset_location = frame_count_location + isx_comp_desc_offset * 2
 
             # extract the session offset from the header to get location of the session data
             f.seek(session_offset_location, 0)
-            session_offset = int.from_bytes(
-                f.read(sizeof_size_t), byteorder="little"
-            )
+            session_offset = int.from_bytes(f.read(sizeof_size_t), byteorder="little")
 
             # move reader to the session data
             f.seek(session_offset, 0)
@@ -79,9 +75,7 @@ def read_isxd_metadata(input_filename):
         with open(input_filename, "rb") as f:
             footer_size_offset = 8
             f.seek(-footer_size_offset, 2)
-            footer_size = int.from_bytes(
-                f.read(footer_size_offset), byteorder="little"
-            )
+            footer_size = int.from_bytes(f.read(footer_size_offset), byteorder="little")
             offset = footer_size + footer_size_offset + 1
             f.seek(-offset, 2)
             metadata = json.loads(f.read(footer_size))
@@ -94,9 +88,7 @@ def read_isxd_metadata(input_filename):
         )
 
 
-def write_isxd_metadata(
-    filename, json_metadata, sizeof_size_t=8, endianness="little"
-):
+def write_isxd_metadata(filename, json_metadata, sizeof_size_t=8, endianness="little"):
     """
     Writes json metadata to an .isxd file
 
@@ -121,16 +113,12 @@ def write_isxd_metadata(
 
         infile.truncate()
         # process non-ascii characters correctly
-        string_json = (
-            json.dumps(json_metadata, indent=4, ensure_ascii=False) + "\0"
-        )
+        string_json = json.dumps(json_metadata, indent=4, ensure_ascii=False) + "\0"
         infile.write(bytes(string_json, "utf-8"))
 
         # calculate number of bytes in string by encoding to utf-8
         string_json = string_json.encode("utf-8")
-        json_length = int.to_bytes(
-            len(string_json) - 1, sizeof_size_t, endianness
-        )
+        json_length = int.to_bytes(len(string_json) - 1, sizeof_size_t, endianness)
         infile.write(json_length)
 
 
@@ -619,9 +607,9 @@ def transform_assignments_matrix(
     df_first_nan = pd.DataFrame(
         np.where(df_assignments.isna()), index=["idx_row", "nan_loc"]
     ).T.drop_duplicates(subset="idx_row")
-    df_assignments.loc[df_first_nan["idx_row"].values, "first_NaN_pos"] = (
-        df_first_nan["nan_loc"].values
-    )
+    df_assignments.loc[df_first_nan["idx_row"].values, "first_NaN_pos"] = df_first_nan[
+        "nan_loc"
+    ].values
 
     # sort df by decreasing order of both number of registered sessions
     # and position of first NaN
@@ -653,9 +641,9 @@ def transform_assignments_matrix(
         ]
 
     # clean up df
-    df_assignments = df_assignments.drop(
-        columns=["first_NaN_pos"]
-    ).reset_index(drop=True)
+    df_assignments = df_assignments.drop(columns=["first_NaN_pos"]).reset_index(
+        drop=True
+    )
 
     return df_assignments, n_reg_cells_all
 
@@ -704,17 +692,13 @@ def match_templates_with_cellsets(
     for cs in cellset_paths:
         # compute distance metrics between filenames
         first_n_dist = [
-            find_n_common_starting_characters(s1=cs, s2=x)
-            for x in template_paths
+            find_n_common_starting_characters(s1=cs, s2=x) for x in template_paths
         ]
 
-        n_common_seq = [
-            find_n_common_sequences(s1=cs, s2=x) for x in template_paths
-        ]
+        n_common_seq = [find_n_common_sequences(s1=cs, s2=x) for x in template_paths]
 
         total_len_common_seq = [
-            find_total_length_common_sequences(s1=cs, s2=x)
-            for x in template_paths
+            find_total_length_common_sequences(s1=cs, s2=x) for x in template_paths
         ]
 
         longest_common_seq = pylcs.lcs_sequence_of_list(cs, template_paths)
@@ -777,9 +761,7 @@ def match_templates_with_cellsets(
 
         # verbose if no unanimous index
         if len(np.unique(idx_template_all)) > 1:
-            log_str = (
-                "".join(log_str_list[:-1]) + f"and {log_str_list[-1][:-2]}"
-            )
+            log_str = "".join(log_str_list[:-1]) + f"and {log_str_list[-1][:-2]}"
             logger.warning(
                 f"For cellset {cs},\n{log_str}.\nPlease double check proper "
                 "matching and if not as expected, please rename input files "
@@ -832,11 +814,7 @@ def get_first_cellset_of_series(
     cellset_paths_out = []
     for idx_session in idx_sessions:
         idx = next(
-            (
-                key
-                for key, val in rec_to_sess_lookup.items()
-                if val == idx_session
-            )
+            (key for key, val in rec_to_sess_lookup.items() if val == idx_session)
         )
         cellset_paths_out.append(cellset_paths[idx])
     return cellset_paths_out
@@ -887,9 +865,7 @@ def find_total_length_common_sequences(
     """
     Find the total length of common character sequences between 2 strings."""
     match_list = pylcs.lcs_sequence_idx(s1, s2)
-    seqs = list(
-        list(g) for k, g in groupby(match_list, key=lambda x: x != -1) if k
-    )
+    seqs = list(list(g) for k, g in groupby(match_list, key=lambda x: x != -1) if k)
     seqs_len = np.array([len(x) for x in seqs])
 
     total_len = int(np.sum(seqs_len[seqs_len >= min_seq_len]))

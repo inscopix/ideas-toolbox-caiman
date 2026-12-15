@@ -17,9 +17,7 @@ from toolbox.utils.utilities import copy_isxd_extra_properties, get_file_size
 logger = logging.getLogger()
 
 
-def write_cell_statuses(
-    cell_statuses: list[str], cell_set_filenames: list[str]
-):
+def write_cell_statuses(cell_statuses: list[str], cell_set_filenames: list[str]):
     """Write cell statuses to cell set files.
 
     :param cell_statuses: status to assign to each individual cell
@@ -77,30 +75,23 @@ def convert_caiman_output_to_isxd(
         timing_info = [
             isx.Timing(
                 num_samples=m.timing.num_samples,
-                period=isx.Duration.from_msecs(
-                    1.0 / model.params.data["fr"] * 1000
-                ),
+                period=isx.Duration.from_msecs(1.0 / model.params.data["fr"] * 1000),
             )
             for m in movies
         ]
         spacing_info = [m.spacing for m in movies]
     elif file_ext in [".avi", ".mp4"]:
         caps = [cv2.VideoCapture(f) for f in input_movie_files]
-        num_frames_per_movie = [
-            int(cap.get(cv2.CAP_PROP_FRAME_COUNT)) for cap in caps
-        ]
+        num_frames_per_movie = [int(cap.get(cv2.CAP_PROP_FRAME_COUNT)) for cap in caps]
         timing_info = [
             isx.Timing(
                 num_samples=n,
-                period=isx.Duration.from_msecs(
-                    1.0 / model.params.data["fr"] * 1000
-                ),
+                period=isx.Duration.from_msecs(1.0 / model.params.data["fr"] * 1000),
             )
             for n in num_frames_per_movie
         ]
         spacing_info = [
-            isx.Spacing(num_pixels=model.params.data["dims"])
-            for _ in input_movie_files
+            isx.Spacing(num_pixels=model.params.data["dims"]) for _ in input_movie_files
         ]
         del caps
     else:
@@ -120,14 +111,10 @@ def convert_caiman_output_to_isxd(
         )
         cellset_denoised_filenames.append(cellset_denoised_filename)
 
-        cellset_raw_filename = (
-            f"cellset_raw.{str(output_file_index).zfill(3)}.isxd"
-        )
+        cellset_raw_filename = f"cellset_raw.{str(output_file_index).zfill(3)}.isxd"
         cellset_raw_filenames.append(cellset_raw_filename)
 
-        eventset_filename = (
-            f"neural_events.{str(output_file_index).zfill(3)}.isxd"
-        )
+        eventset_filename = f"neural_events.{str(output_file_index).zfill(3)}.isxd"
         eventset_filenames.append(eventset_filename)
 
         denoised_cellset = isx.CellSet.write(
@@ -140,14 +127,9 @@ def convert_caiman_output_to_isxd(
             eventset_filename, timing_info[i], cell_names
         )
 
-        frame_indices = np.arange(
-            frame_index_cutoffs[i], frame_index_cutoffs[i + 1]
-        )
+        frame_indices = np.arange(frame_index_cutoffs[i], frame_index_cutoffs[i + 1])
         time_offsets = np.array(
-            [
-                x.to_usecs()
-                for x in denoised_cellset.timing.get_offsets_since_start()
-            ],
+            [x.to_usecs() for x in denoised_cellset.timing.get_offsets_since_start()],
             np.uint64,
         )
 
@@ -335,9 +317,7 @@ def convert_memmap_data_to_output_files(
         spacing_info = [m.spacing for m in movies]
     elif file_ext in [".avi", ".mp4"]:
         caps = [cv2.VideoCapture(f) for f in input_movie_files]
-        num_frames_per_movie = [
-            int(cap.get(cv2.CAP_PROP_FRAME_COUNT)) for cap in caps
-        ]
+        num_frames_per_movie = [int(cap.get(cv2.CAP_PROP_FRAME_COUNT)) for cap in caps]
         timing_info = [
             isx.Timing(
                 num_samples=n,
@@ -356,9 +336,7 @@ def convert_memmap_data_to_output_files(
         ]
         del caps
     else:
-        logger.warning(
-            f"Conversion of CaImAn data to '{file_ext}' is not supported"
-        )
+        logger.warning(f"Conversion of CaImAn data to '{file_ext}' is not supported")
         return
 
     frame_index_cutoffs = [0] + list(np.cumsum(num_frames_per_movie))
@@ -372,9 +350,7 @@ def convert_memmap_data_to_output_files(
         )
         mc_movie_filenames.append(mc_movie_filename)
 
-        frame_indices = np.arange(
-            frame_index_cutoffs[i], frame_index_cutoffs[i + 1]
-        )
+        frame_indices = np.arange(frame_index_cutoffs[i], frame_index_cutoffs[i + 1])
 
         if output_movie_format == "isxd":
             # save data to isxd
@@ -385,9 +361,7 @@ def convert_memmap_data_to_output_files(
                 data_type=np.float32,
             )
 
-            for output_movie_frame_index, image_frame_index in enumerate(
-                frame_indices
-            ):
+            for output_movie_frame_index, image_frame_index in enumerate(frame_indices):
                 movie.set_frame_data(
                     output_movie_frame_index, images[image_frame_index]
                 )
